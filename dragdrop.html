@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Document</title>
+        <style>
+            div{
+                background-color: aquamarine;
+                border-radius: 50%;
+                width: 100px;
+                height: 100px;
+                position: absolute;
+            }
+            input{
+                background-color: aquamarine;
+                position: relative;
+                border-radius: 25%;
+            }
+        
+        </style>
+    </head>
+    
+    <body>
+<!--       <input type="button" value="Нажми меня!">-->
+        <div id="myProject"></div>
+        <script>
+            x = 0;
+            y = 0;
+            isDrag = false;
+        myProject.onmousedown = function(event){
+            isDrag = true;
+           a = event.pageX - parseFloat(myProject.style.left);
+           b = event.pageY - parseFloat(myProject.style.top);
+        };
+            document.onmouseup = function(event){
+                isDrag = false;
+                console.log(`X = `+ x,`Y = ` + y);
+            };
+            document.onmousemove = function(event){
+                if(isDrag){
+                    myProject.style.left = event.pageX - x + "px";
+                    myProject.style.top = event.pageY - y + "px";
+                    console.log(`X = `+ x,`Y = ` + y);
+                };
+            };
+            
+        </script>
+    </body>
+    
+</html>
